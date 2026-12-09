@@ -64,12 +64,16 @@ html.cc.hov .cdot{opacity:0}
 @media(max-width:640px){.col{border-inline:0}}
 @media(min-width:1100px){.shell{grid-template-columns:640px 320px;gap:28px}.col{margin:0}}
 .top{position:sticky;top:0;z-index:20;padding:env(safe-area-inset-top) 0 0;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
-.top .in{display:flex;align-items:center;gap:12px;padding:8px 14px 8px max(16px,env(safe-area-inset-left));min-height:58px}
+.top .in{display:flex;align-items:center;gap:12px;padding:8px max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left));min-height:58px}
 .tt{line-height:1.15;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
 .top.sc .tt{opacity:1;transform:none}
 .tt strong{display:flex;align-items:center;gap:5px;font-size:17px;font-weight:800;white-space:nowrap}
 .tt span{font-size:13px;color:var(--soft)}
-.ctr{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+.top .in{display:grid;grid-template-columns:1fr auto 1fr;gap:10px}
+.seg{justify-self:start}.mid{display:flex;justify-content:center}
+.ctr{display:flex;align-items:center;gap:8px;justify-self:end}
+.seg,.ib,.follow{flex:none}
+.tt{flex:1;min-width:0}
 .seg{display:flex;padding:3px;border-radius:99px;background:var(--card);border:1px solid var(--line);position:relative}
 .seg button{appearance:none;border:0;background:none;min-width:42px;height:36px;border-radius:99px;font-size:13px;font-weight:700;cursor:pointer;position:relative;z-index:1;color:var(--soft);transition:color .25s}
 .seg button[aria-pressed=true]{color:#fff}
@@ -85,7 +89,7 @@ html.cc.hov .cdot{opacity:0}
 .mus.on{background:var(--red);border-color:var(--red);color:#fff}
 .mus.on .fa-headphones{display:none}.mus.on .meq{display:inline-flex}
 .tt{overflow:hidden}.tt strong{overflow:hidden;text-overflow:ellipsis}
-@media(max-width:400px){.tt span{display:none}.ctr{gap:6px}}
+.top .tt{display:none}
 .tg i{position:absolute;transition:transform .5s cubic-bezier(.7,0,.2,1),opacity .3s}
 .tg .fa-sun{transform:translateY(140%) rotate(90deg);opacity:0}
 [data-theme=light] .tg .fa-moon{transform:translateY(-140%) rotate(-90deg);opacity:0}
@@ -95,16 +99,16 @@ html.cc.hov .cdot{opacity:0}
 <main class="col">
 <header class="top" id="top">
   <div class="in">
+    <div class="seg" role="group" id="langs" data-i18n-aria="lang">
+      <span class="pill" id="pill" aria-hidden="true"></span>
+      <button type="button" data-lang="pt" aria-pressed="true" lang="pt-BR">PT</button>
+      <button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+    </div>
     <div class="tt"><strong>Pedro Remigio <svg class="vb" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#badge"/></svg></strong><span class="swap" data-i18n="topSub">Desenvolvedor Full Stack</span></div>
+    <div class="mid"><button class="ib tg" id="theme" type="button" data-i18n-aria="theme" data-mag><i class="fa-solid fa-moon" aria-hidden="true"></i><i class="fa-solid fa-sun" aria-hidden="true"></i></button></div>
     <div class="ctr">
-      <div class="seg" role="group" id="langs" data-i18n-aria="lang">
-        <span class="pill" id="pill" aria-hidden="true"></span>
-        <button type="button" data-lang="pt" aria-pressed="true" lang="pt-BR">PT</button>
-        <button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button>
-        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
-      </div>
       <button class="ib mus" id="mus" type="button" data-i18n-aria="musicPlay" aria-pressed="false" data-mag><i class="fa-solid fa-headphones" aria-hidden="true"></i><span class="meq" aria-hidden="true"><i></i><i></i><i></i></span></button>
-      <button class="ib tg" id="theme" type="button" data-i18n-aria="theme" data-mag><i class="fa-solid fa-moon" aria-hidden="true"></i><i class="fa-solid fa-sun" aria-hidden="true"></i></button>
     </div>
   </div>
 </header>
@@ -151,8 +155,8 @@ html.cc.hov .cdot{opacity:0}
 .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .av::before{content:"";position:absolute;inset:-4px;border-radius:50%;padding:3px;background:conic-gradient(var(--red),transparent 40%,var(--red2) 70%,var(--red));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.acts{display:flex;gap:8px;padding-top:12px;flex-wrap:wrap;justify-content:flex-end}
-.follow{appearance:none;border:0;height:42px;padding:0 18px;border-radius:99px;background:var(--red);color:#fff;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;box-shadow:0 10px 26px -12px var(--red);transition:background-color .25s,box-shadow .25s}
+.acts{display:flex;gap:6px;padding-top:12px;flex-wrap:wrap;justify-content:flex-end}
+.follow{appearance:none;border:0;height:42px;padding:0 16px;text-decoration:none;border-radius:99px;background:var(--red);color:#fff;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;box-shadow:0 10px 26px -12px var(--red);transition:background-color .25s,box-shadow .25s}
 @media(hover:hover){.follow:hover{background:var(--red2);box-shadow:0 14px 30px -10px var(--red)}}
 @media(max-width:350px){.follow .lbl{display:none}.follow{width:42px;padding:0;justify-content:center}}
 .nm{margin:12px 0 0;font-size:clamp(26px,6.4vw,34px);line-height:1.05;font-weight:900;font-stretch:118%;letter-spacing:-.025em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -164,6 +168,7 @@ html.cc.hov .cdot{opacity:0}
 .meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;padding:0;list-style:none;color:var(--soft);font-size:15px}
 .meta li{display:flex;align-items:center;gap:7px;white-space:nowrap}
 .meta a{color:var(--red2);font-weight:600}
+.meta .flag{width:21px;height:15px;border-radius:2px;flex:none;box-shadow:0 0 0 1px var(--line)}
 [data-theme=light] .meta a{color:var(--red)}
 .stats{display:flex;flex-wrap:wrap;gap:18px;margin:12px 0 0;font-size:15px;color:var(--soft)}
 .stats b{color:var(--ink);font-weight:800}
@@ -174,7 +179,7 @@ html.cc.hov .cdot{opacity:0}
     <div class="acts">
       <button class="ib" id="qrb" type="button" data-i18n-aria="qrBtn" data-mag><i class="fa-solid fa-qrcode" aria-hidden="true"></i></button>
       <button class="ib" id="share" type="button" data-i18n-aria="share" data-mag><i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i></button>
-      <button class="follow" id="vcard" type="button" data-mag><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span class="lbl swap" data-i18n="save">Salvar contato</span></button>
+      <a class="follow" id="waTop" target="_blank" rel="noopener" data-mag><i class="fa-brands fa-whatsapp" aria-hidden="true" style="font-size:19px"></i><span class="lbl">WhatsApp</span></a>
     </div>
   </div>
   <h1 class="nm">Pedro Remigio <svg viewBox="0 0 24 24" role="img" aria-label="✓"><use href="#badge"/></svg></h1>
@@ -182,7 +187,7 @@ html.cc.hov .cdot{opacity:0}
   <p class="bio swap"><b data-i18n="bioB">Sou Desenvolvedor Full Stack.</b> <span data-i18n="bioR">Construo aplicações web e uso IA no meu fluxo — como ChatGPT e Claude — para explorar soluções, acelerar rascunho e revisar código. A arquitetura, os testes e o que vai pra produção passam pela minha validação.</span></p>
   <ul class="meta swap">
     <li><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span data-i18n="topSub">Desenvolvedor Full Stack</span></li>
-    <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span data-i18n="loc">Brasil</span></li>
+    <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Maceió / Alagoas</span><svg class="flag" viewBox="0 0 28 20" role="img" aria-label="Brasil"><rect width="28" height="20" rx="3" fill="#009b3a"/><path d="M14 2.6 25.4 10 14 17.4 2.6 10z" fill="#fedf00"/><circle cx="14" cy="10" r="4.6" fill="#002776"/><path d="M9.6 9.1c2.9-.5 6.1.1 8.7 1.8" stroke="#fff" stroke-width=".9" fill="none"/></svg></li>
     <li><i class="fa-solid fa-link" aria-hidden="true"></i><a href="https://github.com/pedro-remigio/" target="_blank" rel="noopener"><span class="ul">github.com/pedro-remigio</span></a></li>
     <li><i class="fa-solid fa-cake-candles" aria-hidden="true"></i><span data-i18n="joined">Nascido em 5 de janeiro de 1994</span></li>
   </ul>
@@ -675,18 +680,8 @@ $("feed").addEventListener("click", e => {
     el.querySelector("i").className = (on ? "fa-solid" : "fa-regular") + " fa-heart";
   }
 });
-$("vcard").addEventListener("click", () => {
-  const v = ["BEGIN:VCARD", "VERSION:3.0", "N:Remigio;Pedro;;;", `FN:${PERFIL.nome}`, `TITLE:${T[lang].topSub}`,
-    `TEL;TYPE=CELL:${PERFIL.telefone}`, `EMAIL:${PERFIL.email}`, `URL:${PERFIL.site}`,
-    "PHOTO;ENCODING=b;TYPE=JPEG:" + FOTO.split(",")[1], "END:VCARD"].join("\r\n");
-  try {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([v], { type: "text/vcard;charset=utf-8" }));
-    a.download = "pedro-remigio.vcf";
-    document.body.appendChild(a); a.click(); a.remove();
-    toast(T[lang].tSaved);
-  } catch (e) { toast(T[lang].tFail); }
-});
+$("waTop").href = "https://wa.me/" + PERFIL.telefone.replace(/\D/g, "");
+$("waTop").addEventListener("click", () => toast(T[lang].tWa, fone, 7000));
 
 /* ---------- Spotify: botão no topo + play no primeiro clique ---------- */
 let spc = null, spFallback = false, spPlaying = false, started = false, tries = 0, userPaused = false;
