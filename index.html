@@ -76,6 +76,16 @@ html.cc.hov .cdot{opacity:0}
 .seg .pill{position:absolute;top:3px;bottom:3px;left:3px;width:42px;border-radius:99px;background:var(--red);transition:transform .45s cubic-bezier(.7,0,.2,1)}
 .ib{appearance:none;width:42px;height:42px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;font-size:16px;position:relative;overflow:hidden;transition:background-color .25s,border-color .25s}
 @media(hover:hover){.ib:hover{border-color:var(--red);background:var(--card2)}}
+.mus .meq{display:none;gap:2px;align-items:flex-end;height:14px}
+.mus .meq i{width:3px;height:4px;background:#fff;border-radius:2px;animation:meq .9s ease-in-out infinite}
+.mus .meq i:nth-child(2){animation-delay:.25s}.mus .meq i:nth-child(3){animation-delay:.5s}
+@keyframes meq{0%,100%{height:3px}50%{height:14px}}
+.mus:not(.on){animation:ringp 2.4s ease-out infinite}
+@keyframes ringp{0%{box-shadow:0 0 0 0 rgba(228,0,43,.55)}100%{box-shadow:0 0 0 10px rgba(228,0,43,0)}}
+.mus.on{background:var(--red);border-color:var(--red);color:#fff}
+.mus.on .fa-headphones{display:none}.mus.on .meq{display:inline-flex}
+.tt{overflow:hidden}.tt strong{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:400px){.tt span{display:none}.ctr{gap:6px}}
 .tg i{position:absolute;transition:transform .5s cubic-bezier(.7,0,.2,1),opacity .3s}
 .tg .fa-sun{transform:translateY(140%) rotate(90deg);opacity:0}
 [data-theme=light] .tg .fa-moon{transform:translateY(-140%) rotate(-90deg);opacity:0}
@@ -93,6 +103,7 @@ html.cc.hov .cdot{opacity:0}
         <button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button>
         <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
       </div>
+      <button class="ib mus" id="mus" type="button" data-i18n-aria="musicPlay" aria-pressed="false" data-mag><i class="fa-solid fa-headphones" aria-hidden="true"></i><span class="meq" aria-hidden="true"><i></i><i></i><i></i></span></button>
       <button class="ib tg" id="theme" type="button" data-i18n-aria="theme" data-mag><i class="fa-solid fa-moon" aria-hidden="true"></i><i class="fa-solid fa-sun" aria-hidden="true"></i></button>
     </div>
   </div>
@@ -355,7 +366,7 @@ const T = {
     pCom: "Plataforma de reservas que desenvolvi: hotéis, transfers e passeios, do catálogo ao pedido. Está no ar.",
     pCred: "Sistema de credenciamento e check-in para festas e eventos, feito do zero. Ele guarda dados reais de convidados, então a demonstração é sob pedido.",
     pStack: "Minha stack hoje:", pSoc: "Também estou por aqui:", follow: "Seguir", playlists: "Minhas playlists",
-    pSp: "Trilha sonora enquanto eu programo.", openSp: "Abrir no Spotify",
+    pSp: "Trilha sonora enquanto eu programo.", openSp: "Abrir no Spotify", musicPlay: "Tocar a trilha sonora", musicPause: "Pausar a trilha sonora", musicTap: "Toque no play do player do Spotify para começar.",
     spFb: "O player do Spotify aparece quando a página está no ar em pedroremigio.com.br.",
     trT: "Em alta para você", trS: "Tecnologia · em alta",
     qrT: "Abra no celular", qrS: "Aponte a câmera para esta página abrir no seu celular.", qrS2: "Aponte a câmera do celular para o código.", qrBtn: "Mostrar QR code", close: "Fechar",
@@ -378,7 +389,7 @@ const T = {
     pCom: "Plataforma de reservas que desarrollé: hoteles, traslados y paseos, del catálogo al pedido. Está en línea.",
     pCred: "Sistema de acreditación y check-in para fiestas y eventos, hecho desde cero. Guarda datos reales de invitados, así que la demostración es a pedido.",
     pStack: "Mi stack hoy:", pSoc: "También estoy por aquí:", follow: "Seguir", playlists: "Mis playlists",
-    pSp: "La banda sonora mientras programo.", openSp: "Abrir en Spotify",
+    pSp: "La banda sonora mientras programo.", openSp: "Abrir en Spotify", musicPlay: "Reproducir la banda sonora", musicPause: "Pausar la banda sonora", musicTap: "Toca play en el reproductor de Spotify para empezar.",
     spFb: "El reproductor de Spotify aparece cuando la página está en línea en pedroremigio.com.br.",
     trT: "Tendencias para ti", trS: "Tecnología · tendencia",
     qrT: "Ábrelo en el celular", qrS: "Apunta la cámara y esta página se abrirá en tu celular.", qrS2: "Apunta la cámara del celular al código.", qrBtn: "Mostrar código QR", close: "Cerrar",
@@ -401,7 +412,7 @@ const T = {
     pCom: "A booking platform I built: hotels, transfers and tours, from catalog to checkout. It's live.",
     pCred: "Guest accreditation and check-in system for parties and events, built from scratch. It holds real guest data, so demos are on request.",
     pStack: "My stack today:", pSoc: "Also around here:", follow: "Follow", playlists: "My playlists",
-    pSp: "What I listen to while I code.", openSp: "Open in Spotify",
+    pSp: "What I listen to while I code.", openSp: "Open in Spotify", musicPlay: "Play the soundtrack", musicPause: "Pause the soundtrack", musicTap: "Tap play on the Spotify player to start.",
     spFb: "The Spotify player shows up once the page is live at pedroremigio.com.br.",
     trT: "Trends for you", trS: "Technology · trending",
     qrT: "Open on your phone", qrS: "Point your camera here to open this page on your phone.", qrS2: "Point your phone camera at the code.", qrBtn: "Show QR code", close: "Close",
@@ -450,7 +461,7 @@ if (PERFIL.capa) {
 /* ---------- Posts ---------- */
 const head = () => `<img class="pa" src="${FOTO}" alt=""><div>`;
 const who = () => `<div class="ph"><strong>Pedro Remigio</strong>${badge}<span class="h">@pedroremigio</span></div>`;
-const acts = t => `<div class="pact"><button class="lk" type="button" aria-label="${esc(t.like)}" aria-pressed="false"><i class="fa-regular fa-heart" aria-hidden="true"></i></button><button class="sh" type="button" aria-label="${esc(t.sharePost)}"><i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i></button></div>`;
+const acts = t => `<div class="pact"><button class="lk" type="button" data-ka="like" aria-label="${esc(t.like)}" aria-pressed="false"><i class="fa-regular fa-heart" aria-hidden="true"></i></button><button class="sh" type="button" data-ka="sharePost" aria-label="${esc(t.sharePost)}"><i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i></button></div>`;
 const win = (url, icons) => `<div class="win" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><div class="url">${esc(url)}</div><div class="art">${icons.map((ic, j) => `<span class="${j === 1 ? "hot" : ""}"><i class="${ic}"></i></span>`).join("")}</div></div>`;
 
 const POSTS = [
@@ -492,20 +503,28 @@ const POSTS = [
           <span><strong><span class="ul">${esc(r.titulo)}</span></strong><span class="s">${esc(r.sub(lang))}</span></span>
           <span class="fb" data-mag>${esc(t.follow)}</span>
         </a>`).join("")}</div>` },
-  { cat: ["posts", "playlist"], html: t => `
-      <div class="ptx">${esc(t.pSp)}</div>
-      <div class="frame"><div class="fbk">${esc(t.spFb)}</div><iframe src="${esc(PERFIL.spotify)}" title="Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
-      <a class="btn spl" href="${esc(PERFIL.playlist)}" target="_blank" rel="noopener" data-mag><i class="fa-brands fa-spotify" aria-hidden="true"></i> ${esc(t.openSp)}</a>` }
+  { cat: ["posts", "playlist"], keep: true, html: t => `
+      <div class="ptx" data-k="pSp">${esc(t.pSp)}</div>
+      <div class="frame" id="spframe"><div class="fbk" data-k="spFb">${esc(t.spFb)}</div><div id="spembed"></div></div>
+      <a class="btn spl" href="${esc(PERFIL.playlist)}" target="_blank" rel="noopener" data-mag><i class="fa-brands fa-spotify" aria-hidden="true"></i> <span data-k="openSp">${esc(t.openSp)}</span></a>` }
 ];
 
+const postHTML = (p, t) => `${p.pin ? `<div class="pin"><i class="fa-solid fa-thumbtack" aria-hidden="true"></i><span data-k="pinned">${esc(t.pinned)}</span></div>` : ""}${head()}${who()}${p.html(t)}${acts(t)}</div>`;
 const renderFeed = () => {
-  const t = T[lang];
-  $("feed").innerHTML = POSTS.map((p, i) => `
-    <article class="post ${p.cls || ""}" data-i="${i}"${p.cat.includes(tab) ? "" : " hidden"}>
-      ${p.pin ? `<div class="pin"><i class="fa-solid fa-thumbtack" aria-hidden="true"></i>${esc(t.pinned)}</div>` : ""}
-      ${head()}${who()}${p.html(t)}${acts(t)}</div>
-    </article>`).join("");
-  bindMag($("feed"));
+  const t = T[lang], f = $("feed");
+  if (!f.children.length) {
+    f.innerHTML = POSTS.map((p, i) => `<article class="post ${p.cls || ""}" data-i="${i}"${p.cat.includes(tab) ? "" : " hidden"}>${postHTML(p, t)}</article>`).join("");
+    setTimeout(initSpotify, 0);
+  } else {
+    f.querySelectorAll(".post").forEach(a => {
+      const p = POSTS[+a.dataset.i];
+      if (p.keep) {
+        a.querySelectorAll("[data-k]").forEach(el => { el.textContent = t[el.dataset.k]; });
+        a.querySelectorAll("[data-ka]").forEach(el => el.setAttribute("aria-label", t[el.dataset.ka]));
+      } else a.innerHTML = postHTML(p, t);
+    });
+  }
+  bindMag(f);
 };
 const filterFeed = () => {
   $("feed").querySelectorAll(".post").forEach(el => { el.hidden = !POSTS[+el.dataset.i].cat.includes(tab); });
@@ -668,6 +687,67 @@ $("vcard").addEventListener("click", () => {
     toast(T[lang].tSaved);
   } catch (e) { toast(T[lang].tFail); }
 });
+
+/* ---------- Spotify: botão no topo + play no primeiro clique ---------- */
+let spc = null, spFallback = false, spPlaying = false, started = false, tries = 0, userPaused = false;
+const PL_ID = (PERFIL.playlist.match(/playlist\/([A-Za-z0-9]+)/) || [])[1];
+function setMus(on) {
+  spPlaying = on;
+  const b = $("mus");
+  b.classList.toggle("on", on);
+  b.setAttribute("aria-pressed", on);
+  b.setAttribute("aria-label", T[lang][on ? "musicPause" : "musicPlay"]);
+  b.dataset.i18nAria = on ? "musicPause" : "musicPlay";
+}
+function spFallbackIframe() {
+  if (spc || spFallback) return;
+  spFallback = true;
+  const el = $("spembed");
+  if (el) el.outerHTML = `<iframe src="${esc(PERFIL.spotify)}" title="Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+}
+function initSpotify() {
+  const el = $("spembed");
+  if (!el || !PL_ID) return spFallbackIframe();
+  window.onSpotifyIframeApiReady = API => {
+    if (spFallback) return;
+    API.createController(el, { uri: "spotify:playlist:" + PL_ID, width: "100%", height: 352 }, c => {
+      spc = c;
+      c.addListener("playback_update", e => {
+        const on = !!(e && e.data && !e.data.isPaused);
+        if (on) started = true;
+        setMus(on);
+      });
+    });
+  };
+  const sc = document.createElement("script");
+  sc.src = "https://open.spotify.com/embed/iframe-api/v1";
+  sc.async = true;
+  sc.onerror = spFallbackIframe;
+  document.body.appendChild(sc);
+  setTimeout(() => { if (!spc) spFallbackIframe(); }, 7000);
+}
+const showPlayer = () => {
+  goTab("playlist");
+  setTimeout(() => { const fr = $("spframe"); if (fr) fr.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" }); }, 260);
+};
+const startMusic = () => { tries++; if (started) spc.resume(); else spc.play(); };
+$("mus").addEventListener("click", () => {
+  if (!spc) { showPlayer(); toast(T[lang].musicTap, "", 4000); return; }
+  if (spPlaying) { userPaused = true; spc.pause(); setMus(false); return; }
+  userPaused = false;
+  startMusic(); setMus(true);
+  setTimeout(() => { if (!spPlaying) { setMus(false); showPlayer(); toast(T[lang].musicTap, "", 4000); } }, 2200);
+});
+/* Primeiro clique em qualquer lugar (menos no botão de música) tenta dar play */
+const firstPlay = e => {
+  if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+  if (spFallback || started || userPaused || tries >= 2) return stopFirst();
+  if (!spc || (e.target.closest && e.target.closest("#mus, #spframe"))) return;
+  startMusic();
+};
+const stopFirst = () => { document.removeEventListener("click", firstPlay, true); document.removeEventListener("keydown", firstPlay, true); };
+document.addEventListener("click", firstPlay, true);
+document.addEventListener("keydown", firstPlay, true);
 
 /* ---------- QR ---------- */
 const ov = $("ov");
