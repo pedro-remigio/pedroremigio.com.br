@@ -694,7 +694,6 @@ fab.addEventListener("click", () => toast(T[lang].tWa, fone, 7000));
 let spc = null, spFallback = false, spPlaying = false, started = false, spLoading = false, wantPlay = false;
 const PL_ID = (PERFIL.playlist.match(/playlist\/([A-Za-z0-9]+)/) || [])[1];
 function setMus(on) {
-  spPlaying = on;
   const b = $("mus");
   b.classList.toggle("on", on);
   b.setAttribute("aria-pressed", on);
@@ -712,13 +711,18 @@ function initSpotify() {
   spLoading = true;
   const el = $("spembed");
   if (!el || !PL_ID) return spFallbackIframe();
+  const host = el.parentElement;
   window.onSpotifyIframeApiReady = API => {
     if (spFallback) return;
     API.createController(el, { uri: "spotify:playlist:" + PL_ID, width: "100%", height: 352 }, c => {
       spc = c;
+      /* O Spotify cria o player com loading="lazy": longe da tela ele não carrega e o play fica esperando a pessoa rolar até ele. */
+      const fr = host.querySelector("iframe");
+      if (fr) fr.loading = "eager";
       c.addListener("playback_update", e => {
         const on = !!(e && e.data && !e.data.isPaused);
         if (on) started = true;
+        spPlaying = on; /* só o Spotify diz se está tocando; o botão aceso antes disso é só resposta ao toque */
         setMus(on);
       });
       if (wantPlay) { wantPlay = false; startMusic(); }
@@ -739,7 +743,7 @@ $("mus").addEventListener("click", () => {
   if (!spc) {
     if (spFallback) { toast(T[lang].musicTap, "", 4000); return; }
     wantPlay = true; setMus(true); initSpotify();
-    setTimeout(() => { if (!spPlaying) { wantPlay = false; setMus(false); toast(T[lang].musicTap, "", 4000); } }, 6000);
+    setTimeout(() => { if (!spPlaying) { wantPlay = false; setMus(false); toast(T[lang].musicTap, "", 4000); } }, 8000);
     return;
   }
   startMusic(); setMus(true);
