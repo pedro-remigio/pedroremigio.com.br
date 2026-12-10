@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pedro Remigio</title>
 <meta name="claude:search" content="Portfólio pessoal de um desenvolvedor full stack no formato de um perfil de rede social antiga, com capa, foto redonda, selo, abas e um feed de posts. Em preto, branco e vermelho, nos idiomas português, espanhol e inglês, com tema escuro e claro. Tem contatos fixados, GitHub, projetos, redes, playlist do Spotify, QR code, cursor customizado e botões magnéticos.">
-<meta name="description" content="Pedro Remigio — Desenvolvedor Full Stack. Contatos, projetos e redes em um só lugar.">
+<meta name="description" content="Pedro Remigio — Desenvolvedor Web Full Stack. Contatos, projetos e redes em um só lugar.">
 <meta name="theme-color" content="#0a0a0a">
 <meta property="og:title" content="Pedro Remigio">
-<meta property="og:description" content="Desenvolvedor Full Stack · Full Stack Developer">
+<meta property="og:description" content="Desenvolvedor Web Full Stack · Full Stack Web Developer">
 <meta property="og:url" content="https://pedroremigio.com.br">
 <meta property="og:image" content="https://pedroremigio.com.br/foto.jpg">
 <link rel="icon" href="favicon.png" type="image/png">
@@ -45,7 +45,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
 
 <style>
 .shell{width:min(1020px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);justify-content:center}
-.col{width:min(640px,100%);margin:0 auto;border-inline:1px solid var(--line);min-height:100dvh;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+.col{overflow-x:clip;width:min(640px,100%);margin:0 auto;border-inline:1px solid var(--line);min-height:100dvh;padding-bottom:max(24px,env(safe-area-inset-bottom))}
 @media(max-width:640px){.col{border-inline:0}}
 @media(min-width:1100px){.shell{grid-template-columns:640px 320px;gap:28px}.col{margin:0}}
 .top{position:sticky;top:0;z-index:20;padding:env(safe-area-inset-top) 0 0;background:color-mix(in srgb,var(--bg) 94%,transparent)}
@@ -54,15 +54,15 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
 .top.sc .tt{opacity:1;transform:none}
 .tt strong{display:flex;align-items:center;gap:5px;font-size:17px;font-weight:800;white-space:nowrap}
 .tt span{font-size:13px;color:var(--soft)}
-.top .in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px}
-.seg{justify-self:start}.mid{display:flex;justify-content:center}
-.ctr{display:flex;align-items:center;gap:8px;justify-self:end}
+.top .in{display:flex;flex-wrap:wrap;gap:8px}
+.mid{flex:1 1 auto;display:flex;justify-content:center}
+.ctr{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
 .seg,.ib,.follow{flex:none}
 .tt{flex:1;min-width:0}
 .seg{display:flex;padding:3px;border-radius:99px;background:var(--card);border:1px solid var(--line);position:relative}
 .seg button{appearance:none;border:0;background:none;min-width:2.9em;min-height:36px;padding:0 .7em;border-radius:99px;font-size:13px;font-weight:700;cursor:pointer;color:var(--soft);transition:color .25s,background-color .3s}
 .seg button[aria-pressed=true]{color:#fff;background:var(--red)}
-.ib{appearance:none;width:max(42px,2.6em);height:max(42px,2.6em);flex:none;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;font-size:16px;position:relative;overflow:hidden;transition:background-color .25s,border-color .25s}
+.ib{appearance:none;width:max(42px,2.4em);height:max(42px,2.4em);flex:none;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;font-size:16px;position:relative;overflow:hidden;transition:background-color .25s,border-color .25s}
 @media(hover:hover){.ib:hover{border-color:var(--red);background:var(--card2)}}
 .mus .meq{display:none;gap:2px;align-items:flex-end;height:14px}
 .mus .meq i{width:3px;height:4px;background:#fff;border-radius:2px;animation:meq .9s ease-in-out infinite}
@@ -87,7 +87,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
       <button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button>
       <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
     </div>
-    <div class="tt"><strong>Pedro Remigio <svg class="vb" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#badge"/></svg></strong><span class="swap" data-i18n="topSub">Desenvolvedor Full Stack</span></div>
+    <div class="tt"><strong>Pedro Remigio <svg class="vb" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#badge"/></svg></strong><span class="swap" data-i18n="topSub">Desenvolvedor Web Full Stack</span></div>
     <div class="mid"><button class="ib tg" id="theme" type="button" data-i18n-aria="theme"><svg class="fi fi-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="fi fi-sun" aria-hidden="true"><use href="#i-sun"/></svg></button></div>
     <div class="ctr">
       <button class="ib mus" id="mus" type="button" data-i18n-aria="musicPlay" aria-pressed="false"><svg class="fi fi-headphones" aria-hidden="true"><use href="#i-headphones"/></svg><span class="meq" aria-hidden="true"><i></i><i></i><i></i></span></button>
@@ -136,19 +136,18 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
 .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .av::before{content:"";position:absolute;inset:-4px;border-radius:50%;padding:3px;background:conic-gradient(var(--red),transparent 40%,var(--red2) 70%,var(--red));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .acts{display:flex;gap:6px;padding-top:12px;flex-wrap:wrap;justify-content:flex-end}
-.follow{appearance:none;border:0;height:42px;padding:0 16px;text-decoration:none;border-radius:99px;background:var(--red);color:#fff;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;box-shadow:0 10px 26px -12px var(--red);transition:background-color .25s,box-shadow .25s}
+.follow{appearance:none;border:0;min-height:max(42px,2.6em);padding:.4em 1em;text-decoration:none;border-radius:99px;background:var(--red);color:#fff;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;box-shadow:0 10px 26px -12px var(--red);transition:background-color .25s,box-shadow .25s}
 @media(hover:hover){.follow:hover{background:var(--red2);box-shadow:0 14px 30px -10px var(--red)}}
-@media(max-width:350px){.follow .lbl{display:none}.follow{width:42px;padding:0;justify-content:center}}
-.nm{margin:12px 0 0;font-size:clamp(26px,6.4vw,34px);line-height:1.05;font-weight:900;font-stretch:118%;letter-spacing:-.025em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nm{overflow-wrap:break-word;margin:12px 0 0;font-size:clamp(26px,6.4vw,34px);line-height:1.05;font-weight:900;font-stretch:118%;letter-spacing:-.025em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .nm svg{width:.75em;height:.75em;animation:pop .6s 1.4s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes pop{from{transform:scale(0) rotate(-90deg)}}
 .hd{margin:2px 0 0;color:var(--soft);font-size:15px}
-.bio{margin:12px 0 0;font-size:16px;line-height:1.5;text-wrap:pretty}
+.bio{margin:12px 0 0;font-size:16px;line-height:1.5;text-align:justify;text-align-last:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
 .bio b{font-weight:700}
 .meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;padding:0;list-style:none;color:var(--soft);font-size:15px}
-.meta li{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.meta li{display:flex;align-items:center;gap:.45em;min-width:0;overflow-wrap:anywhere}
 .meta a{color:var(--red2);font-weight:600}
-.meta .flag{width:21px;height:15px;border-radius:2px;flex:none;box-shadow:0 0 0 1px var(--line)}
+.meta .flag{width:1.4em;height:1em;border-radius:2px;flex:none;box-shadow:0 0 0 1px var(--line)}
 [data-theme=light] .meta a{color:var(--red)}
 .stats{display:flex;flex-wrap:wrap;gap:18px;margin:12px 0 0;font-size:15px;color:var(--soft)}
 .stats b{color:var(--ink);font-weight:800}
@@ -164,9 +163,9 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
   </div>
   <h1 class="nm">Pedro Remigio <svg viewBox="0 0 24 24" role="img" aria-label="✓"><use href="#badge"/></svg></h1>
   <p class="hd">@pedroremigio</p>
-  <p class="bio swap"><b data-i18n="bioB">Sou Desenvolvedor Full Stack,</b> <span data-i18n="bioR">trabalho na construção de sites e soluções para os meus clientes, tentando sempre melhorar para deixar os sites bem acessíveis e de fácil compreensão. Uso inteligência artificial no meu dia a dia como aliado, principalmente o Claude, que me ajuda a revisar meus códigos e melhorar meu fluxo de trabalho. Me explique sua necessidade e vamos construir uma solução juntos.</span></p>
+  <p class="bio swap"><b data-i18n="bioB">Sou Desenvolvedor Web Full Stack,</b> <span data-i18n="bioR">trabalho na construção de sites e soluções para os meus clientes, tentando sempre melhorar para deixar os sites bem acessíveis e de fácil compreensão. Uso inteligência artificial no meu dia a dia como aliado, principalmente o Claude, que me ajuda a revisar meus códigos e melhorar meu fluxo de trabalho. Me explique sua necessidade e vamos construir uma solução juntos.</span></p>
   <ul class="meta swap">
-    <li><svg class="fi fi-briefcase" aria-hidden="true"><use href="#i-briefcase"/></svg><span data-i18n="topSub">Desenvolvedor Full Stack</span></li>
+    <li><svg class="fi fi-briefcase" aria-hidden="true"><use href="#i-briefcase"/></svg><span data-i18n="topSub">Desenvolvedor Web Full Stack</span></li>
     <li><svg class="fi fi-location-dot" aria-hidden="true"><use href="#i-location-dot"/></svg><span>Maceió / Alagoas</span><svg class="flag" viewBox="0 0 28 20" role="img" aria-label="Brasil"><rect width="28" height="20" rx="3" fill="#009b3a"/><path d="M14 2.6 25.4 10 14 17.4 2.6 10z" fill="#fedf00"/><circle cx="14" cy="10" r="4.6" fill="#002776"/><path d="M9.6 9.1c2.9-.5 6.1.1 8.7 1.8" stroke="#fff" stroke-width=".9" fill="none"/></svg></li>
     <li><svg class="fi fi-link" aria-hidden="true"><use href="#i-link"/></svg><a href="https://github.com/pedro-remigio/" target="_blank" rel="noopener"><span class="ul">github.com/pedro-remigio</span></a></li>
     <li><svg class="fi fi-cake-candles" aria-hidden="true"><use href="#i-cake-candles"/></svg><span data-i18n="joined">Nascido em 5 de janeiro de 1994</span></li>
@@ -175,12 +174,13 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
 </section>
 
 <style>
-.tabs{position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:15;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent)}
-.tabs button{appearance:none;border:0;background:none;height:52px;font-size:15px;font-weight:700;color:var(--soft);cursor:pointer;position:relative;transition:color .25s,background-color .25s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+.tabs{position:sticky;top:var(--th,58px);z-index:15;display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin-top:14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{appearance:none;border:0;background:none;flex:1 0 auto;min-height:52px;padding:.85em 1em;font-size:15px;font-weight:700;color:var(--soft);cursor:pointer;position:relative;transition:color .25s,background-color .25s;white-space:nowrap}
+.tabs button[aria-selected=true]::after{content:"";position:absolute;left:50%;bottom:0;width:min(60%,90px);height:4px;border-radius:4px;background:var(--red);transform:translateX(-50%);animation:tabin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes tabin{from{transform:translateX(-50%) scaleX(0)}}
 .tabs button[aria-selected=true]{color:var(--ink)}
 @media(hover:hover){.tabs button:hover{background:var(--hov);color:var(--ink)}}
-.ind{position:absolute;bottom:-1px;left:0;width:25%;height:4px;pointer-events:none;transform:translateX(calc(var(--t,0) * 100%));transition:transform .5s cubic-bezier(.7,0,.2,1)}
-.ind::after{content:"";display:block;width:min(56%,90px);height:4px;margin:0 auto;border-radius:4px;background:var(--red)}
 .feed{position:relative}
 .feed.leave{animation:leave .2s ease-in forwards}
 .feed.enter{animation:enter .45s cubic-bezier(.2,.8,.2,1)}
@@ -192,7 +192,6 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
   <button role="tab" type="button" data-tab="projects" aria-selected="false" data-i18n="tProj">Projetos</button>
   <button role="tab" type="button" data-tab="social" aria-selected="false" data-i18n="tSocial">Redes</button>
   <button role="tab" type="button" data-tab="playlist" aria-selected="false" data-i18n="tPlay">Playlist</button>
-  <span class="ind" id="ind" aria-hidden="true"></span>
 </nav>
 
 <style>
@@ -207,58 +206,61 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
 .ph strong{font-weight:800}
 .ph svg{width:16px;height:16px}
 .ph .h{color:var(--soft)}
-.ptx{margin:3px 0 0;font-size:16px;text-wrap:pretty}
-.ptx h2{margin:2px 0 4px;font-size:clamp(22px,5vw,28px);line-height:1.1;font-weight:900;font-stretch:115%;letter-spacing:-.02em}
+.ptx{margin:3px 0 0;font-size:16px;text-wrap:pretty;overflow-wrap:break-word}
+.ptx h2{overflow-wrap:anywhere;margin:2px 0 4px;font-size:clamp(22px,5vw,28px);line-height:1.1;font-weight:900;font-stretch:115%;letter-spacing:-.02em}
 .pact{display:flex;gap:4px;margin:10px 0 0 -8px;color:var(--soft)}
-.pact button{appearance:none;border:0;background:none;width:40px;height:40px;border-radius:50%;cursor:pointer;display:grid;place-items:center;font-size:16px;color:var(--soft);transition:color .2s,background-color .2s}
+.pact button{appearance:none;border:0;background:none;width:max(40px,2.5em);height:max(40px,2.5em);border-radius:50%;cursor:pointer;display:grid;place-items:center;font-size:16px;color:var(--soft);transition:color .2s,background-color .2s}
 @media(hover:hover){.pact button:hover{color:var(--red2);background:rgba(228,0,43,.1)}}
 .pact .lk.on{color:var(--red2)}
 .pact .lk.on .fi{animation:heart .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes heart{0%{transform:scale(.4)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
-.cb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0 0}
-.btn{appearance:none;border:1px solid var(--line);font-weight:700;font-size:16px;min-height:54px;border-radius:16px;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;background:var(--card);color:var(--ink);position:relative;overflow:hidden;white-space:nowrap;transition:background-color .25s,border-color .25s,box-shadow .25s}
+.cb{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}
+.cb>*{flex:1 1 auto;min-width:min(100%,8.5em)}
+.btn{appearance:none;border:1px solid var(--line);font-weight:700;font-size:16px;min-height:54px;border-radius:16px;padding:.6em .9em;text-align:center;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;background:var(--card);color:var(--ink);position:relative;overflow:hidden;transition:background-color .25s,border-color .25s,box-shadow .25s}
 .btn .fi{font-size:19px}
 .btn.red{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 12px 30px -14px var(--red)}
 .btn.red::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:shine 3.6s 2.2s ease-in-out infinite}
 @keyframes shine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 @media(hover:hover){.btn:hover{border-color:color-mix(in srgb,var(--ink) 30%,transparent)}.btn.red:hover{background:var(--red2);border-color:var(--red2)}}
-@media(max-width:360px){.cb{grid-template-columns:minmax(0,1fr)}}
 .card{display:block;margin:12px 0 0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);transition:border-color .3s,transform .4s cubic-bezier(.2,.8,.2,1),background-color .4s}
 @media(hover:hover){.card:hover{border-color:rgba(228,0,43,.6);transform:translateY(-2px)}}
-.win{height:150px;position:relative;background:linear-gradient(135deg,color-mix(in srgb,var(--ink) 8%,var(--card)),var(--card));border-bottom:1px solid var(--line);overflow:hidden}
+.win{min-height:150px;height:5.8em;position:relative;background:linear-gradient(135deg,color-mix(in srgb,var(--ink) 8%,var(--card)),var(--card));border-bottom:1px solid var(--line);overflow:hidden}
 .win .dots{position:absolute;top:12px;left:14px;display:flex;gap:6px}
 .win .dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
 .win .dots i:first-child{background:var(--red)}
 .win .url{position:absolute;top:8px;left:62px;right:14px;height:19px;border-radius:6px;background:var(--line);font-size:11px;line-height:19px;padding:0 8px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .win .art{position:absolute;inset:38px 14px 0;display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,24px);font-size:26px}
-.win .art span{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line);animation:bob 5s ease-in-out infinite}
+.win .art span{width:2.3em;height:2.3em;border-radius:16px;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line);animation:bob 5s ease-in-out infinite}
 .win .art span:nth-child(2){animation-delay:-1.6s}.win .art span:nth-child(3){animation-delay:-3.2s}
 .win .art span.hot{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 10px 26px -10px var(--red)}
 @keyframes bob{50%{transform:translateY(-6px)}}
 .cbd{padding:12px 14px 14px}
-.cbd small{display:block;font-size:13px;color:var(--soft)}
+.cbd small{display:block;font-size:13px;color:var(--soft);overflow-wrap:anywhere}
 .cbd strong{display:flex;justify-content:space-between;gap:10px;font-size:17px;font-weight:800;margin-top:2px}
 .cbd strong .fi{font-size:13px;color:var(--soft);margin-top:4px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
-.tags li{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--line);color:var(--soft);white-space:nowrap}
+.tags li{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--line);color:var(--soft)}
+.tags li{max-width:100%;overflow-wrap:anywhere}
+.cbd strong>span{min-width:0;overflow-wrap:anywhere}
+.cbd strong{min-width:0}
 .tags li.k{background:rgba(228,0,43,.15);color:#ff9aad}
 [data-theme=light] .tags li.k{color:#a8001d}
-.gh{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px;background:var(--inv);color:var(--invink);border:0}
-.gh .gi{width:52px;height:52px;border-radius:14px;background:var(--invink);color:var(--inv);display:grid;place-items:center;font-size:26px;transition:background-color .3s,color .3s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.gh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px;background:var(--inv);color:var(--invink);border:0}
+.gh .gi{width:2em;height:2em;border-radius:14px;background:var(--invink);color:var(--inv);display:grid;place-items:center;font-size:26px;transition:background-color .3s,color .3s,transform .5s cubic-bezier(.2,.8,.2,1)}
 .gh strong{display:block;font-size:18px;font-weight:800}
 .gh .s{display:block;font-size:14px;opacity:.62;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gh .go{font-size:13px;font-weight:700;padding:8px 13px;border-radius:99px;background:var(--red);color:#fff;white-space:nowrap}
 @media(hover:hover){.gh:hover .gi{background:var(--red);color:#fff;transform:rotate(-8deg)}}
-@media(max-width:420px){.gh{grid-template-columns:52px minmax(0,1fr)}.gh .go{display:none}}
+@media(max-width:420px){.gh{grid-template-columns:auto minmax(0,1fr)}.gh .go{display:none}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
 .chips li{font-size:14px;padding:6px 13px;border:1px solid var(--line);border-radius:99px;background:var(--card);animation:chip .5s cubic-bezier(.3,1.5,.5,1) both}
 .chips li:first-child{border-color:var(--red);color:var(--red2)}
 @keyframes chip{from{opacity:0;transform:scale(.8)}}
 .wtf{margin:12px 0 0;border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.wr{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);transition:background-color .25s}
+.wr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);transition:background-color .25s}
 .wr:last-child{border-bottom:0}
 @media(hover:hover){.wr:hover{background:var(--hov)}}
-.wr .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:21px;background:var(--inv);color:var(--invink);transition:background-color .3s,color .3s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.wr .ic{width:2.2em;height:2.2em;border-radius:50%;display:grid;place-items:center;font-size:21px;background:var(--inv);color:var(--invink);transition:background-color .3s,color .3s,transform .5s cubic-bezier(.2,.8,.2,1)}
 @media(hover:hover){.wr:hover .ic{background:var(--red);color:#fff;transform:rotate(-10deg)}}
 .wr strong{display:block;font-weight:800;line-height:1.2}
 .wr span.s{display:block;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -269,7 +271,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
 @media(max-width:600px){
   .post .frame,.post .spl,.post .wtf,.post .card,.post .cb,.post .chips{margin-left:-56px}
   .wr .fb{display:none}
-  .wr{grid-template-columns:46px minmax(0,1fr)}
+  .wr{grid-template-columns:auto minmax(0,1fr)}
 }
 .frame iframe{position:relative;display:block;width:100%;height:352px;border:0}
 .end{padding:28px 16px;text-align:center;color:var(--soft);font-size:14px}
@@ -320,6 +322,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
 .toast b{white-space:nowrap}
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:35;width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:30px;text-decoration:none;box-shadow:0 12px 30px -10px rgba(228,0,43,.9);transform:translateY(120px);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .fab.on{transform:none}
+@media(max-width:720px){#waTop{display:none}.fab{transform:none}}
 @media(min-width:721px){.fab{display:none}}
 @media(max-width:720px){.toast{bottom:max(88px,calc(env(safe-area-inset-bottom) + 76px))}}
 .toast:not(.on){visibility:hidden;transition:transform .45s,visibility 0s .45s}
@@ -353,8 +356,8 @@ const STACK = ["JavaScript", "React", "Node.js", "Express", "Prisma", "PostgreSQ
 
 const T = {
   pt: {
-    html: "pt-BR", topSub: "Desenvolvedor Full Stack", loc: "Brasil", joined: "Nascido em 5 de janeiro de 1994",
-    bioB: "Sou Desenvolvedor Full Stack,",
+    html: "pt-BR", topSub: "Desenvolvedor Web Full Stack", loc: "Brasil", joined: "Nascido em 5 de janeiro de 1994",
+    bioB: "Sou Desenvolvedor Web Full Stack,",
     bioR: "trabalho na construção de sites e soluções para os meus clientes, tentando sempre melhorar para deixar os sites bem acessíveis e de fácil compreensão. Uso inteligência artificial no meu dia a dia como aliado, principalmente o Claude, que me ajuda a revisar meus códigos e melhorar meu fluxo de trabalho. Me explique sua necessidade e vamos construir uma solução juntos.",
     stTech: "tecnologias", stProj: "projetos", save: "Salvar contato", share: "Compartilhar esta página",
     tPosts: "Posts", tProj: "Projetos", tSocial: "Redes", tPlay: "Playlist",
@@ -376,8 +379,8 @@ const T = {
     demoMsg: "Oi Pedro! Vi seu portfólio e queria ver uma demonstração do sistema de credenciamento."
   },
   es: {
-    html: "es", topSub: "Desarrollador Full Stack", loc: "Brasil", joined: "Nacido el 5 de enero de 1994",
-    bioB: "Soy Desarrollador Full Stack,",
+    html: "es", topSub: "Desarrollador Web Full Stack", loc: "Brasil", joined: "Nacido el 5 de enero de 1994",
+    bioB: "Soy Desarrollador Web Full Stack,",
     bioR: "trabajo en la construcción de sitios web y soluciones para mis clientes, buscando siempre mejorar para que los sitios sean accesibles y fáciles de entender. Uso la inteligencia artificial en mi día a día como aliada, principalmente Claude, que me ayuda a revisar mi código y mejorar mi flujo de trabajo. Cuéntame tu necesidad y construyamos juntos una solución.",
     stTech: "tecnologías", stProj: "proyectos", save: "Guardar contacto", share: "Compartir esta página",
     tPosts: "Posts", tProj: "Proyectos", tSocial: "Redes", tPlay: "Playlist",
@@ -399,8 +402,8 @@ const T = {
     demoMsg: "¡Hola Pedro! Vi tu portafolio y me gustaría ver una demostración del sistema de acreditación."
   },
   en: {
-    html: "en", topSub: "Full Stack Developer", loc: "Brazil", joined: "Born January 5, 1994",
-    bioB: "I'm a Full Stack Developer.",
+    html: "en", topSub: "Full Stack Web Developer", loc: "Brazil", joined: "Born January 5, 1994",
+    bioB: "I'm a Full Stack Web Developer.",
     bioR: "I build websites and solutions for my clients, always working to make them accessible and easy to understand. I use artificial intelligence in my day-to-day work as an ally, mainly Claude, which helps me review my code and improve my workflow. Tell me what you need and let's build a solution together.",
     stTech: "technologies", stProj: "projects", save: "Save contact", share: "Share this page",
     tPosts: "Posts", tProj: "Projects", tSocial: "Social", tPlay: "Playlist",
@@ -538,7 +541,7 @@ const applyLang = l => {
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t[el.dataset.i18n]; });
   document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t[el.dataset.i18nAria]));
   document.querySelectorAll("#langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-  movePill(); renderFeed(); renderTrends(); moveInd();
+  movePill(); renderFeed(); renderTrends();
   store.set("pr-lang", lang);
 };
 document.querySelectorAll("#langs button").forEach(b => b.addEventListener("click", () => {
@@ -552,7 +555,8 @@ document.querySelectorAll("#langs button").forEach(b => b.addEventListener("clic
 /* ---------- Abas com transição de página ---------- */
 const tabBtns = [...document.querySelectorAll("#tabs button")];
 function moveInd() {
-  $("tabs").style.setProperty("--t", Math.max(0, tabBtns.findIndex(x => x.dataset.tab === tab)));
+  const b = tabBtns.find(x => x.dataset.tab === tab);
+  if (b && b.scrollIntoView && $("tabs").scrollWidth > $("tabs").clientWidth) b.scrollIntoView({ block: "nearest", inline: "nearest" });
 }
 const goTab = (next, fromHash) => {
   if (!tabBtns.some(b => b.dataset.tab === next) || next === tab) return;
@@ -562,7 +566,7 @@ const goTab = (next, fromHash) => {
   moveInd();
   if (!fromHash) { try { history.replaceState(null, "", tab === "posts" ? location.pathname + location.search : "#" + tab); } catch (e) {} }
   const f = $("feed");
-  const tabsTop = $("tabs").getBoundingClientRect().top + scrollY - 58;
+  const tabsTop = $("tabs").getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(root).getPropertyValue("--th")) || 58);
   if (reduce) { filterFeed(); return; }
   f.style.setProperty("--dir", dir);
   f.classList.remove("enter"); f.classList.add("leave");
@@ -596,6 +600,9 @@ $("theme").addEventListener("click", () => {
     { duration: 650, easing: "cubic-bezier(.7,0,.2,1)", pseudoElement: "::view-transition-new(root)" })).catch(() => {});
 });
 
+
+/* ---------- Altura do topo (as abas grudam logo abaixo, mesmo com letra grande) ---------- */
+if ("ResizeObserver" in window) new ResizeObserver(es => { const h = es[0].borderBoxSize && es[0].borderBoxSize[0] ? es[0].borderBoxSize[0].blockSize : es[0].contentRect.height; root.style.setProperty("--th", Math.round(h) + "px"); }).observe($("top"));
 
 /* ---------- Topo ao rolar ---------- */
 let st = 0;
@@ -631,7 +638,6 @@ $("waTop").addEventListener("click", () => toast(T[lang].tWa, fone, 7000));
 const fab = $("fab");
 fab.href = $("waTop").href;
 fab.addEventListener("click", () => toast(T[lang].tWa, fone, 7000));
-if ("IntersectionObserver" in window) new IntersectionObserver(es => fab.classList.toggle("on", !es[0].isIntersecting)).observe($("waTop"));
 
 /* ---------- Spotify: botão no topo + play no primeiro clique ---------- */
 let spc = null, spFallback = false, spPlaying = false, started = false, spLoading = false, wantPlay = false;
