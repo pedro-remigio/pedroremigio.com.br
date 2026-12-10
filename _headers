@@ -1,5 +1,5 @@
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-MiVaVU8eIp4d2DNfkSkAkXdFnGfUOjlNIuaRkNvpTJM=' 'sha256-wamtpcwX2aThTl6PumtZ3xv1ruVR2HWFQwyQLtZqZc0=' https://open.spotify.com https://*.spotifycdn.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://open.spotify.com; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval' 'sha256-MiVaVU8eIp4d2DNfkSkAkXdFnGfUOjlNIuaRkNvpTJM=' 'sha256-wamtpcwX2aThTl6PumtZ3xv1ruVR2HWFQwyQLtZqZc0=' https://open.spotify.com https://*.spotifycdn.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://open.spotify.com; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000
   X-Frame-Options: DENY
   Cross-Origin-Opener-Policy: same-origin
