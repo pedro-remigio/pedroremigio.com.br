@@ -1,0 +1,24 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Pedro Remigio",
+    "identifier": "did:web:pedroremigio.com.br"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:pedroremigio.com.br:profile:llms",
+      "displayName": "Pedro Remigio · resumo para assistentes de IA",
+      "type": "application/vnd.pedroremigio.llms+markdown",
+      "url": "https://pedroremigio.com.br/llms.txt",
+      "description": "Resumo em Markdown de quem é Pedro Remigio, desenvolvedor full stack em Maceió, com contatos, trabalhos e redes.",
+      "representativeQueries": [
+        "como falar com o Pedro Remigio",
+        "desenvolvedor full stack em Maceió",
+        "quais projetos o Pedro Remigio já fez"
+      ],
+      "trustManifest": {
+        "identity": "did:web:pedroremigio.com.br"
+      }
+    }
+  ]
+}

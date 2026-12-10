@@ -1,12 +1,21 @@
 # Pedro Remigio
 
-> Desenvolvedor Full Stack em Maceió / Alagoas, Brasil. Cartão de visitas digital e portfólio.
+> Desenvolvedor Full Stack em Maceió / Alagoas, Brasil. Constrói sites e soluções web para clientes, com foco em acessibilidade e facilidade de uso. Este site é o cartão de visitas digital e portfólio dele.
 
 ## Contato
-- WhatsApp: https://wa.me/5582996558114
-- E-mail: remigio.pedro@gmail.com
+
+- [WhatsApp](https://wa.me/5582996558114): forma mais rápida de falar com o Pedro
+- [Site](https://pedroremigio.com.br/): cartão de visitas com todos os contatos
 
 ## Trabalhos
-- GitHub: https://github.com/pedro-remigio/
-- Comunic Viagens (reservas de hotéis, transfers e passeios): https://reservas.comunicviagens.com.br/
-- Sistema de credenciamento para eventos: demonstração sob pedido pelo WhatsApp
+
+- [GitHub](https://github.com/pedro-remigio/): repositórios de código
+- [Comunic Viagens · Reservas](https://reservas.comunicviagens.com.br/): plataforma de reservas de hotéis, transfers e passeios
+- [Sistema de credenciamento](https://wa.me/5582996558114): credenciamento e check-in de convidados para eventos; demonstração sob pedido
+
+## Redes
+
+- [Instagram](https://www.instagram.com/pedroremigio1/)
+- [Spotify](https://open.spotify.com/user/pedroremigio)
+- [Steam](https://steamcommunity.com/id/pedrokurokaze/)
+- [Discord](https://discord.com/users/1514372056861380704)

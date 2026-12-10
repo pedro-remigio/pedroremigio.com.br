@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://pedroremigio.com.br/sitemap.xml
+Agentmap: https://pedroremigio.com.br/.well-known/ard.json

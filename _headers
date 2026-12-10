@@ -1,0 +1,13 @@
+/ard.json
+  Content-Type: application/ard+json
+  Access-Control-Allow-Origin: *
+
+/.well-known/ard.json
+  Content-Type: application/ard+json
+  Access-Control-Allow-Origin: *
+
+/
+  Link: </.well-known/ard.json>; rel="ard"
+
+/llms.txt
+  Content-Type: text/markdown; charset=utf-8
