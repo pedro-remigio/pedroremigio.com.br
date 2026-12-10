@@ -1,0 +1,12 @@
+# Pedro Remigio
+
+> Desenvolvedor Full Stack em Maceió / Alagoas, Brasil. Cartão de visitas digital e portfólio.
+
+## Contato
+- WhatsApp: https://wa.me/5582996558114
+- E-mail: remigio.pedro@gmail.com
+
+## Trabalhos
+- GitHub: https://github.com/pedro-remigio/
+- Comunic Viagens (reservas de hotéis, transfers e passeios): https://reservas.comunicviagens.com.br/
+- Sistema de credenciamento para eventos: demonstração sob pedido pelo WhatsApp

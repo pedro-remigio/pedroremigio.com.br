@@ -46,7 +46,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
 .col{width:min(640px,100%);margin:0 auto;border-inline:1px solid var(--line);min-height:100dvh;padding-bottom:max(24px,env(safe-area-inset-bottom))}
 @media(max-width:640px){.col{border-inline:0}}
 @media(min-width:1100px){.shell{grid-template-columns:640px 320px;gap:28px}.col{margin:0}}
-.top{position:sticky;top:0;z-index:20;padding:env(safe-area-inset-top) 0 0;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
+.top{position:sticky;top:0;z-index:20;padding:env(safe-area-inset-top) 0 0;background:color-mix(in srgb,var(--bg) 94%,transparent)}
 .top .in{display:flex;align-items:center;gap:12px;padding:8px max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left));min-height:58px}
 .tt{line-height:1.15;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
 .top.sc .tt{opacity:1;transform:none}
@@ -174,7 +174,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
 </section>
 
 <style>
-.tabs{position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:15;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tabs{position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:15;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent)}
 .tabs button{appearance:none;border:0;background:none;height:52px;font-size:15px;font-weight:700;color:var(--soft);cursor:pointer;position:relative;transition:color .25s,background-color .25s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
 .tabs button[aria-selected=true]{color:var(--ink)}
 @media(hover:hover){.tabs button:hover{background:var(--hov);color:var(--ink)}}
@@ -197,6 +197,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
 .post{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);transition:background-color .25s}
 @media(hover:hover){.post:hover{background:var(--hov)}}
 .post[hidden]{display:none}
+.post:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 380px}
 .pin{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--soft);margin:0 0 -6px 18px}
 .pin .fi{color:var(--red)}
 .pa{width:44px;height:44px;border-radius:50%;object-fit:cover}
