@@ -11,7 +11,7 @@
 
 - [GitHub](https://github.com/pedro-remigio/): repositórios de código
 - [Comunic Viagens · Reservas](https://reservas.comunicviagens.com.br/): plataforma de reservas de hotéis, transfers e passeios
-- [Sistema de credenciamento](https://wa.me/5582996558114): credenciamento e check-in de convidados para eventos; demonstração sob pedido
+- [Sistema de credenciamento](https://credenciamento.pedroremigio.com.br/): credenciamento e check-in de convidados para eventos; demonstração ao vivo com dados fictícios
 
 ## Redes
 
