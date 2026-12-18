@@ -46,6 +46,7 @@ def evaluate_lighthouse(url, chrome):
     for form_factor in rules["formFactors"]:
         lhr = run_lighthouse(url, form_factor, chrome)
         scores = {name: lhr["categories"][name]["score"] for name in rules["minimumScores"]}
+        titles = {audit_id: audit.get("title", "") for audit_id, audit in lhr["audits"].items()}
         failed = sorted(audit_id for audit_id, audit in lhr["audits"].items()
                         if audit.get("scoreDisplayMode") in ("binary", "metricSavings") and audit.get("score") is not None and audit["score"] < 0.9)
         # Métricas de tempo (numeric) ficam de fora desta contagem: variam com a CPU do CI e já têm orçamento abaixo.
@@ -60,7 +61,8 @@ def evaluate_lighthouse(url, chrome):
         checks[f"auditorias reprovadas ≤ {rules['maxFailedAudits']}"] = len(failed) <= rules["maxFailedAudits"]
         for metric, value in metrics.items():
             checks[f"{metric} ≤ {budgets[metric]}"] = value <= budgets[metric]
-        results[form_factor] = {"scores": scores, "metrics": metrics, "failedAudits": failed, "warnings": warnings, "checks": checks}
+        results[form_factor] = {"scores": scores, "metrics": metrics, "failedAudits": failed, "warnings": warnings, "checks": checks,
+                                "titles": {audit_id: titles[audit_id] for audit_id in failed + warnings}}
     return results
 
 
@@ -86,6 +88,8 @@ def main():
     for name, ok in all_checks.items():
         print(("✔" if ok else "✘"), name)
     for form_factor, result in lighthouse.items():
+        for audit_id in result["failedAudits"]:
+            print(f"  ✘ {form_factor}: auditoria reprovada {audit_id}: {result['titles'][audit_id]}")
         for audit_id in result["warnings"]:
             print(f"⚠ {form_factor}: {audit_id} (aviso, não reprova: {CRITERIA['lighthouse']['warnOnlyAudits'][audit_id]})")
     failed = [name for name, ok in all_checks.items() if not ok]
