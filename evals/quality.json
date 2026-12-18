@@ -12,7 +12,7 @@
       "seo": 1.0
     },
     "maxFailedAudits": 0,
-    "note": "Desempenho com folga de 0,05 porque a máquina do CI varia. A referência final é o PageSpeed Insights do site no ar: 100 em tudo.",
+    "note": "Desempenho com folga de 0,05 porque a máquina do CI varia. A referência final é o PageSpeed Insights do site no ar: 100 em tudo. O player do Spotify não carrega durante a medição (sem captura da página inteira): os evals medem só o código do site.",
     "warnOnlyAudits": {
       "mainthread-work-breakdown": "Soma de trabalho da CPU: varia com a máquina que mede (no CI, mais lenta que a do PageSpeed). Quem reprova são LCP, CLS e TBT.",
       "bootup-time": "Mesmo motivo: tempo de execução depende da CPU de quem mede."

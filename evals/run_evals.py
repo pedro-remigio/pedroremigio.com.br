@@ -34,9 +34,25 @@ def run_lighthouse(url, form_factor, chrome):
     with tempfile.TemporaryDirectory() as tmp:
         report = Path(tmp) / "report.json"
         preset = ["--preset=desktop"] if form_factor == "desktop" else ["--form-factor=mobile"]
-        command = f'{LIGHTHOUSE} {url} --quiet --output=json --output-path={report} --chrome-flags="--headless=new --no-sandbox" ' + " ".join(preset)
-        subprocess.run(command, shell=True, check=True, env={**os.environ, "CHROME_PATH": chrome})
-        return json.loads(report.read_text())
+        # Sem a captura da página inteira: ela estica a janela, o player do Spotify (terceiro) entra na tela e carrega,
+        # e aí a medição passa a depender do Spotify. O site com o player é medido pelo PageSpeed do site no ar.
+        command = f'{LIGHTHOUSE} {url} --quiet --output=json --output-path={report} --disable-full-page-screenshot --chrome-flags="--headless=new --no-sandbox" ' + " ".join(preset)
+        for attempt in (1, 2):
+            # O Lighthouse às vezes falha ao gravar o trace (NO_NAVSTART) e pede para rodar de novo: uma nova tentativa.
+            result = subprocess.run(command, shell=True, env={**os.environ, "CHROME_PATH": chrome})
+            if result.returncode == 0:
+                return json.loads(report.read_text())
+            print(f"Lighthouse falhou ({form_factor}, tentativa {attempt})")
+        raise RuntimeError(f"Lighthouse falhou duas vezes seguidas ({form_factor})")
+
+
+def describe(audit):
+    """Título da auditoria + o motivo que o Lighthouse registrou (ex.: o que impediu o bfcache)."""
+    items = (audit.get("details") or {}).get("items")
+    items = items if isinstance(items, list) else []
+    reasons = [str(item.get("reason") or item.get("label") or item.get("url") or "") for item in items[:3]]
+    reasons = [reason for reason in reasons if reason]
+    return audit.get("title", "") + (f" ({'; '.join(reasons)})" if reasons else "")
 
 
 def evaluate_lighthouse(url, chrome):
@@ -46,7 +62,7 @@ def evaluate_lighthouse(url, chrome):
     for form_factor in rules["formFactors"]:
         lhr = run_lighthouse(url, form_factor, chrome)
         scores = {name: lhr["categories"][name]["score"] for name in rules["minimumScores"]}
-        titles = {audit_id: audit.get("title", "") for audit_id, audit in lhr["audits"].items()}
+        titles = {audit_id: describe(audit) for audit_id, audit in lhr["audits"].items()}
         failed = sorted(audit_id for audit_id, audit in lhr["audits"].items()
                         if audit.get("scoreDisplayMode") in ("binary", "metricSavings") and audit.get("score") is not None and audit["score"] < 0.9)
         # Métricas de tempo (numeric) ficam de fora desta contagem: variam com a CPU do CI e já têm orçamento abaixo.
