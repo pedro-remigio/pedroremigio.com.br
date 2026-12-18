@@ -1,0 +1,23 @@
+@font-face{font-family:"Archivo";src:url(archivo.woff2) format("woff2");font-weight:400 900;font-stretch:100% 125%;font-display:optional}
+@font-face{font-family:"Archivo Fallback";src:local("Arial"),local("Liberation Sans"),local("Helvetica");size-adjust:98.9%;ascent-override:88.8%;descent-override:21.2%;line-gap-override:0%}
+.skip{position:fixed;left:12px;top:max(12px,env(safe-area-inset-top));z-index:200;padding:12px 16px;border-radius:12px;background:var(--red);color:#fff;font-weight:800;text-decoration:none;transform:translateY(calc(-100% - 40px));transition:transform .2s}
+.skip:focus{transform:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fi{width:1em;height:1em;fill:currentColor;display:inline-block;vertical-align:-.125em;flex:none}
+/* VOICE: brincalhão na forma, sério no conteúdo: um perfil de rede social que na verdade é um cartão de visitas profissional.
+   IDEA: o perfil do Twitter antigo: capa, foto sobreposta, selo, abas e posts, com um post fixado de contato.
+   PICTURE: a capa larga no topo e a foto redonda com anel vermelho mordendo a borda dela.
+   COLOUR+TYPE: preto #0a0a0a, branco, vermelho #e4002b (claro: branco, preto, vermelho); Archivo larga e pesada + Archivo.
+   LAYOUT: coluna central de 640px com bordas laterais, como um feed; acima de 1100px, barra lateral com QR e "em alta". */
+:root{--red:#e4002b;--red2:#ff1f47;--bg:#0a0a0a;--card:#141414;--card2:#1c1c1c;--ink:#fff;--soft:rgba(255,255,255,.72);--line:rgba(255,255,255,.12);--inv:#fff;--invink:#0a0a0a;--hov:rgba(255,255,255,.035);color-scheme:dark}
+:root[data-theme=light]{--bg:#fff;--card:#f5f5f4;--card2:#ececeb;--ink:#0a0a0a;--soft:rgba(10,10,10,.68);--line:rgba(10,10,10,.11);--inv:#0a0a0a;--invink:#fff;--hov:rgba(10,10,10,.03);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+@media (hover:none) and (pointer:coarse){html{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;scroll-padding-top:120px}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.5 "Archivo","Archivo Fallback",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;transition:background-color .4s,color .4s}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red2);outline-offset:3px;border-radius:12px}
+.ul{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .35s cubic-bezier(.7,0,.2,1)}
+@media(hover:hover){.ul:hover,a:hover .ul{background-size:100% 2px}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.curtain{display:none!important}}

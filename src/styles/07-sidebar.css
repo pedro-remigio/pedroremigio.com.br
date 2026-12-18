@@ -1,0 +1,15 @@
+.side{display:none}
+@media(min-width:1100px){.side{display:block;padding-top:14px}.sticky{position:sticky;top:14px;display:grid;gap:16px}}
+.box{border-radius:20px;background:var(--card);overflow:hidden;transition:background-color .4s}
+.box h2{margin:0;padding:14px 16px 6px;font-size:20px;font-weight:900;font-stretch:112%}
+.qrbox{padding:16px;display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center}
+.qrbox .q{width:104px;height:104px;border-radius:12px;overflow:hidden}
+.qrbox strong{display:block;font-size:17px;font-weight:800}
+.qrbox p{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.q svg{display:block;width:100%;height:100%}
+.tr{display:block;padding:10px 16px;transition:background-color .25s}
+@media(hover:hover){.tr:hover{background:var(--hov)}}
+.tr small{display:block;font-size:13px;color:var(--soft)}
+.tr strong{display:block;font-weight:800}
+.tr:first-of-type strong{color:var(--red2)}
+.side .ft{font-size:13px;color:var(--soft);padding:0 16px}

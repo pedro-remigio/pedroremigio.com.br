@@ -1,0 +1,15 @@
+.coach-bg{position:fixed;inset:0;z-index:18;background:rgba(0,0,0,.6);animation:cfade .3s ease}
+.coach{position:relative;z-index:2;box-shadow:0 0 0 3px var(--red),0 0 0 8px rgba(228,0,43,.3)!important}
+.coach-tip{position:absolute;top:calc(100% + 6px);z-index:30;width:min(300px,calc(100vw - 28px));padding:14px 16px;border-radius:16px;background:var(--inv);color:var(--invink);box-shadow:0 18px 40px -14px rgba(0,0,0,.65);font-size:16px;line-height:1.5;text-align:left;animation:ctip .35s cubic-bezier(.2,.8,.2,1)}
+.coach-tip::before{content:"";position:absolute;top:-6px;width:14px;height:14px;background:inherit;border-radius:3px;transform:rotate(45deg)}
+.coach-tip.l{left:max(14px,env(safe-area-inset-left))}.coach-tip.l::before{left:28px}
+.coach-tip.c{left:50%;translate:-50% 0}.coach-tip.c::before{left:calc(50% - 7px)}
+.coach-tip.r{right:max(14px,env(safe-area-inset-right))}.coach-tip.r::before{right:20px}
+.coach-tip p{margin:0;font-weight:600}
+.coach-ft{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.coach-ft span{font-size:14px;opacity:.7;margin-inline-end:auto}
+.coach-ft button{appearance:none;border:0;font:inherit;font-weight:800;font-size:15px;min-height:44px;padding:.4em 1em;border-radius:99px;cursor:pointer}
+.coach-skip{background:transparent;color:inherit;text-decoration:underline}
+.coach-next{background:var(--red);color:#fff}
+@keyframes ctip{from{opacity:0;transform:translateY(-8px)}}
+@keyframes cfade{from{opacity:0}}

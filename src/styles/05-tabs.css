@@ -1,0 +1,12 @@
+.tabs{position:sticky;top:var(--th,58px);z-index:15;display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin-top:14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{appearance:none;border:0;background:none;flex:1 0 auto;min-height:52px;padding:.85em 1em;font-size:15px;font-weight:700;color:var(--soft);cursor:pointer;position:relative;transition:color .25s,background-color .25s;white-space:nowrap}
+.tabs button[aria-selected=true]::after{content:"";position:absolute;left:50%;bottom:0;width:min(60%,90px);height:4px;border-radius:4px;background:var(--red);transform:translateX(-50%);animation:tabin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes tabin{from{transform:translateX(-50%) scaleX(0)}}
+.tabs button[aria-selected=true]{color:var(--ink)}
+@media(hover:hover){.tabs button:hover{background:var(--hov);color:var(--ink)}}
+.feed{position:relative}
+.feed.leave{animation:leave .2s ease-in forwards}
+.feed.enter{animation:enter .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes leave{to{opacity:0;transform:translateX(calc(var(--dir,1) * -28px));filter:blur(4px)}}
+@keyframes enter{from{opacity:0;transform:translateX(calc(var(--dir,1) * 28px));filter:blur(4px)}}

@@ -1,0 +1,7 @@
+.curtain{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;pointer-events:none;animation:curup .7s .5s cubic-bezier(.8,0,.2,1) forwards}
+.curtain::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--red);transform-origin:0 50%;animation:curbar .5s cubic-bezier(.7,0,.2,1) forwards}
+.curtain span{font-weight:900;font-stretch:125%;font-size:clamp(28px,7vw,44px);letter-spacing:-.03em;animation:curtxt .3s .4s forwards}
+.curtain b{color:var(--red)}
+@keyframes curbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes curup{to{transform:translateY(-100%)}}
+@keyframes curtxt{to{opacity:0;transform:translateY(-10px)}}
