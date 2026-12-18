@@ -1,0 +1,41 @@
+{
+  "description": "Critérios de aceite de qualidade. Toda mudança (feita por pessoa ou por IA) precisa manter estes números. Rode: python3 evals/run_evals.py",
+  "lighthouse": {
+    "formFactors": [
+      "mobile",
+      "desktop"
+    ],
+    "minimumScores": {
+      "performance": 0.95,
+      "accessibility": 1.0,
+      "best-practices": 1.0,
+      "seo": 1.0
+    },
+    "maxFailedAudits": 0,
+    "note": "Desempenho com folga de 0,05 porque a máquina do CI varia. A referência final é o PageSpeed Insights do site no ar: 100 em tudo.",
+    "warnOnlyAudits": {
+      "mainthread-work-breakdown": "Soma de trabalho da CPU: varia com a máquina que mede (no CI, mais lenta que a do PageSpeed). Quem reprova são LCP, CLS e TBT.",
+      "bootup-time": "Mesmo motivo: tempo de execução depende da CPU de quem mede."
+    }
+  },
+  "budgets": {
+    "htmlGzipKB": 32,
+    "largestContentfulPaintMs": 2500,
+    "cumulativeLayoutShift": 0.01,
+    "totalBlockingTimeMs": 150
+  },
+  "layout": {
+    "widths": [
+      320,
+      360,
+      412,
+      768,
+      1280
+    ],
+    "textScales": [
+      100,
+      200
+    ],
+    "maxIssues": 0
+  }
+}
