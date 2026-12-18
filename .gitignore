@@ -1,0 +1,6 @@
+dist/
+evals/results.json
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
