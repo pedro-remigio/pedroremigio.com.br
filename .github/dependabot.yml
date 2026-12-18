@@ -1,0 +1,10 @@
+# Mantém as GitHub Actions fixadas por hash atualizadas (OWASP A03).
+# O site não tem dependências de npm nem de pip em produção.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "ci"
