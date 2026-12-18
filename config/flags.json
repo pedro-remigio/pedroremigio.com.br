@@ -1,0 +1,26 @@
+{
+  "curtain": {
+    "enabled": true,
+    "description": "Tela de entrada com o nome antes do perfil aparecer"
+  },
+  "tour": {
+    "enabled": true,
+    "description": "Mini tutorial na primeira visita (idioma, tema, música)"
+  },
+  "narration": {
+    "enabled": true,
+    "description": "Botão 'Ouvir apresentação' com leitura em voz alta"
+  },
+  "music": {
+    "enabled": true,
+    "description": "Botão de fone que toca a playlist do Spotify"
+  },
+  "telemetry": {
+    "enabled": true,
+    "description": "Envia erros de JavaScript e violações de CSP para /api/report (sem dados pessoais)"
+  },
+  "debugLog": {
+    "enabled": false,
+    "description": "Mostra logs estruturados no console. Também liga com ?debug na URL"
+  }
+}
