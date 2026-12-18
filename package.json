@@ -1,0 +1,16 @@
+{
+  "name": "pedroremigio.com.br",
+  "private": true,
+  "description": "Cartão de visitas digital e portfólio de Pedro Remigio",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test:unit": "node --test tests/unit/*.test.mjs",
+    "test:integration": "python3 -m unittest discover -s tests/integration",
+    "test:e2e": "python3 -m unittest discover -s tests/e2e",
+    "build": "npm run test:unit && npm run test:integration && python3 build.py dist",
+    "evals": "python3 evals/run_evals.py",
+    "serve": "python3 tests/e2e/serve.py",
+    "check": "npm run build && npm run test:e2e && npm run evals"
+  }
+}

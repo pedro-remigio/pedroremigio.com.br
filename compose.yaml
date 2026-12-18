@@ -1,0 +1,22 @@
+# Orquestração local: os mesmos passos do CI, cada um num serviço.
+services:
+  site:
+    build: .
+    command: sh -c "python3 build.py dist && python3 tests/e2e/serve.py 8080"
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    tmpfs:
+      - /app/dist:uid=10001
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+
+  check:
+    build: .
+    command: npm run check
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    profiles: [test]
