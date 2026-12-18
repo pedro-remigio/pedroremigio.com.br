@@ -1,0 +1,5 @@
+.git
+dist
+node_modules
+evals/results.json
+__pycache__
