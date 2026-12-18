@@ -36,12 +36,10 @@
           "id": { "type": "string" },
           "url": { "$ref": "#/$defs/httpsUrl" },
           "host": { "type": "string" },
-          "onRequest": { "type": "boolean" },
           "icons": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "$ref": "#/$defs/icon" } },
           "textKey": { "type": "string" },
           "titleKey": { "type": "string" },
-          "tagsKey": { "type": "string" },
-          "messageKey": { "type": "string" }
+          "tagsKey": { "type": "string" }
         }
       }
     },
