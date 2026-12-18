@@ -43,17 +43,13 @@ const POST_BODIES = {
         <span class="go">${escapeHtml(dictionary.ghGo)} →</span>
       </a>`,
 
-  project: ({ profile, phone, dictionary, post }) => {
+  project: ({ profile, dictionary, post }) => {
     const project = profile.projects.find(candidate => candidate.id === post.project);
-    const onRequest = Boolean(project.onRequest);
-    const href = onRequest ? phone.whatsappUrl(dictionary[project.messageKey]) : project.url;
-    const caption = onRequest ? dictionary.demo : project.host;
-    const trailingIcon = onRequest ? namedIcon("whatsapp") : namedIcon("arrow-up-right-from-square");
     return `
       <div class="ptx">${escapeHtml(dictionary[project.textKey])}</div>
-      <a class="card" href="${escapeHtml(href)}" target="_blank" rel="noopener">
-        ${browserWindow(caption, project.icons)}
-        <div class="cbd"><small>${escapeHtml(caption)}</small><strong><span class="ul">${escapeHtml(dictionary[project.titleKey])}</span>${trailingIcon}</strong>
+      <a class="card" href="${escapeHtml(project.url)}" target="_blank" rel="noopener">
+        ${browserWindow(project.host, project.icons)}
+        <div class="cbd"><small>${escapeHtml(project.host)}</small><strong><span class="ul">${escapeHtml(dictionary[project.titleKey])}</span>${namedIcon("arrow-up-right-from-square")}</strong>
         ${tagList(dictionary[project.tagsKey])}</div>
       </a>`;
   },
