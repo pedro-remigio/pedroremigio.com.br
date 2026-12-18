@@ -50,3 +50,10 @@ test("dica do tutorial: último passo não tem 'Pular' e mostra 'Entendi'", () =
   const first = tourTipHtml({ dictionary, messageKey: "tour1", position: 0, stepCount: 3, isLastStep: false });
   assert.ok(first.includes("coach-skip") && first.includes("1 de 3"));
 });
+
+test("credenciamento abre a demo ao vivo, não o WhatsApp", () => {
+  const post = profile.feed.find(item => item.project === "credenciamento");
+  const html = postInnerHtml({ post, profile, phone, dictionary });
+  assert.match(html, /href="https:\/\/credenciamento\.pedroremigio\.com\.br\/"/);
+  assert.ok(!html.includes("wa.me"), "o card não deve mais abrir o WhatsApp");
+});
