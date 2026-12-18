@@ -86,6 +86,13 @@ class BuildOutputTest(unittest.TestCase):
         self.assertNotRegex(app, r"(?m)^(import|export)\s", "sobrou import/export de módulo no bundle")
 
 
+class TestSuiteGuardTest(unittest.TestCase):
+    def test_unit_tests_exist(self):
+        """Sem arquivos, o node --test roda zero testes e dá aprovado: o build não pode passar assim."""
+        files = sorted((ROOT / "tests/unit").glob("*.test.mjs"))
+        self.assertGreaterEqual(len(files), 7, f"só {len(files)} arquivos de teste unitário")
+
+
 class BuildUnitsTest(unittest.TestCase):
     def test_markup_flags_remove_disabled_blocks(self):
         html = "a<!-- flag:curtain -->CORTINA<!-- /flag:curtain -->b"
