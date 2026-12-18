@@ -1,0 +1,139 @@
+{
+  "$schema": "../../contracts/content.schema.json",
+  "name": "Pedro Remigio",
+  "handle": "pedroremigio",
+  "email": "remigio.pedro@gmail.com",
+  "phone": "+5582996558114",
+  "site": "https://pedroremigio.com.br",
+  "location": "Maceió / Alagoas",
+  "cover": "",
+  "github": {
+    "url": "https://github.com/pedro-remigio/",
+    "label": "github.com/pedro-remigio"
+  },
+  "playlist": {
+    "id": "2AtDVIp2LKITfO9f6XZYGJ",
+    "url": "https://open.spotify.com/playlist/2AtDVIp2LKITfO9f6XZYGJ",
+    "embedUrl": "https://open.spotify.com/embed/playlist/2AtDVIp2LKITfO9f6XZYGJ?utm_source=generator&theme=0"
+  },
+  "stack": [
+    "JavaScript",
+    "React",
+    "Node.js",
+    "Express",
+    "Prisma",
+    "PostgreSQL",
+    "Docker",
+    "Git",
+    "AWS",
+    "Python"
+  ],
+  "projects": [
+    {
+      "id": "comunic",
+      "url": "https://reservas.comunicviagens.com.br/",
+      "host": "reservas.comunicviagens.com.br",
+      "icons": [
+        "hotel",
+        "van-shuttle",
+        "map-location-dot"
+      ],
+      "textKey": "pCom",
+      "titleKey": "comT",
+      "tagsKey": "comTags"
+    },
+    {
+      "id": "credenciamento",
+      "onRequest": true,
+      "icons": [
+        "id-badge",
+        "qrcode",
+        "user-check"
+      ],
+      "textKey": "pCred",
+      "titleKey": "credT",
+      "tagsKey": "credTags",
+      "messageKey": "demoMsg"
+    }
+  ],
+  "social": [
+    {
+      "icon": "instagram",
+      "title": "Instagram",
+      "subtitle": "@pedroremigio1",
+      "url": "https://www.instagram.com/pedroremigio1/"
+    },
+    {
+      "icon": "spotify",
+      "title": "Spotify",
+      "subtitleKey": "playlists",
+      "url": "https://open.spotify.com/user/pedroremigio?si=c53b84b2d2854e60"
+    },
+    {
+      "icon": "steam",
+      "title": "Steam",
+      "subtitle": "Pedro Kurokaze",
+      "url": "https://steamcommunity.com/id/pedrokurokaze/"
+    },
+    {
+      "icon": "discord",
+      "title": "Discord",
+      "subtitle": "kurokazepedro",
+      "url": "https://discord.com/users/1514372056861380704"
+    }
+  ],
+  "feed": [
+    {
+      "kind": "contact",
+      "tabs": [
+        "posts"
+      ],
+      "pinned": true
+    },
+    {
+      "kind": "github",
+      "tabs": [
+        "posts",
+        "projects"
+      ]
+    },
+    {
+      "kind": "project",
+      "project": "comunic",
+      "tabs": [
+        "posts",
+        "projects"
+      ]
+    },
+    {
+      "kind": "project",
+      "project": "credenciamento",
+      "tabs": [
+        "posts",
+        "projects"
+      ]
+    },
+    {
+      "kind": "stack",
+      "tabs": [
+        "posts"
+      ],
+      "wideScreenHidden": true
+    },
+    {
+      "kind": "social",
+      "tabs": [
+        "posts",
+        "social"
+      ]
+    },
+    {
+      "kind": "playlist",
+      "tabs": [
+        "posts",
+        "playlist"
+      ],
+      "keepAlive": true
+    }
+  ]
+}
