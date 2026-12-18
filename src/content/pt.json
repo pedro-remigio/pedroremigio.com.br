@@ -37,7 +37,7 @@
   "ghSub": "meus repositórios",
   "ghGo": "Ver código",
   "pCom": "Plataforma de reservas que desenvolvi: hotéis, transfers e passeios, do catálogo ao pedido. Está no ar.",
-  "pCred": "Sistema de credenciamento e check-in para festas e eventos, feito do zero. Ele guarda dados reais de convidados, então a demonstração é sob pedido.",
+  "pCred": "Sistema de credenciamento e check-in para festas e eventos, feito do zero. A demonstração usa nomes e CPFs fictícios: pode testar à vontade.",
   "pStack": "Minha stack hoje:",
   "pSoc": "Também estou por aqui:",
   "follow": "Seguir",
@@ -62,7 +62,6 @@
   "tWa": "Se o WhatsApp não abriu, meu número é",
   "tEm": "Se o e-mail não abriu, meu endereço é",
   "tCopied": "Link copiado",
-  "demo": "demonstração sob pedido",
   "credT": "Sistema de credenciamento",
   "comT": "Comunic Viagens · Reservas",
   "comTags": [
@@ -71,9 +70,8 @@
     "Turismo"
   ],
   "credTags": [
-    "Sob pedido",
+    "Demo ao vivo",
     "Eventos",
     "Check-in"
-  ],
-  "demoMsg": "Oi Pedro! Vi seu portfólio e queria ver uma demonstração do sistema de credenciamento."
+  ]
 }

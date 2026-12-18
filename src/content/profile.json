@@ -44,7 +44,8 @@
     },
     {
       "id": "credenciamento",
-      "onRequest": true,
+      "url": "https://credenciamento.pedroremigio.com.br/",
+      "host": "credenciamento.pedroremigio.com.br",
       "icons": [
         "id-badge",
         "qrcode",
@@ -52,8 +53,7 @@
       ],
       "textKey": "pCred",
       "titleKey": "credT",
-      "tagsKey": "credTags",
-      "messageKey": "demoMsg"
+      "tagsKey": "credTags"
     }
   ],
   "social": [

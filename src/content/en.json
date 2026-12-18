@@ -37,7 +37,7 @@
   "ghSub": "my repositories",
   "ghGo": "View code",
   "pCom": "A booking platform I built: hotels, transfers and tours, from catalog to checkout. It's live.",
-  "pCred": "Guest accreditation and check-in system for parties and events, built from scratch. It holds real guest data, so demos are on request.",
+  "pCred": "Guest accreditation and check-in system for parties and events, built from scratch. The demo uses fictional names and IDs, so feel free to try it.",
   "pStack": "My stack today:",
   "pSoc": "Also around here:",
   "follow": "Follow",
@@ -62,7 +62,6 @@
   "tWa": "If WhatsApp didn't open, my number is",
   "tEm": "If your email app didn't open, my address is",
   "tCopied": "Link copied",
-  "demo": "demo on request",
   "credT": "Event check-in system",
   "comT": "Comunic Viagens · Bookings",
   "comTags": [
@@ -71,9 +70,8 @@
     "Travel"
   ],
   "credTags": [
-    "On request",
+    "Live demo",
     "Events",
     "Check-in"
-  ],
-  "demoMsg": "Hi Pedro! I saw your portfolio and would like a demo of the check-in system."
+  ]
 }
