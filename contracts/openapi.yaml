@@ -1,0 +1,69 @@
+openapi: 3.1.0
+info:
+  title: pedroremigio.com.br — API de relatórios
+  version: 1.0.0
+  description: |
+    Único endpoint com código no servidor (Cloudflare Pages Function em functions/api/report.js).
+    Recebe erros de JavaScript da página e violações da Content Security Policy.
+    Não guarda nada: só registra nos logs do Cloudflare. Sem IP, sem cookies, sem dados pessoais.
+servers:
+  - url: https://pedroremigio.com.br
+paths:
+  /api/report:
+    post:
+      summary: Registra um erro do navegador ou uma violação de CSP
+      operationId: createReport
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ClientError" }
+          application/csp-report:
+            schema: { $ref: "#/components/schemas/LegacyCspReport" }
+          application/reports+json:
+            schema:
+              type: array
+              maxItems: 10
+              items: { $ref: "#/components/schemas/ReportingApiReport" }
+      responses:
+        "204": { description: Registrado (ou ignorado por estar fora do contrato) }
+        "405": { description: Método diferente de POST }
+        "413": { description: Corpo maior que 8 KB }
+        "415": { description: Tipo de conteúdo fora da lista }
+components:
+  schemas:
+    ClientError:
+      type: object
+      required: [type]
+      properties:
+        type: { enum: [js-error, unhandled-rejection] }
+        message: { type: string, maxLength: 300 }
+        source: { type: string, maxLength: 200 }
+        line: { type: integer, minimum: 0 }
+        column: { type: integer, minimum: 0 }
+        page: { type: string, maxLength: 200 }
+        language: { enum: [pt, es, en] }
+    LegacyCspReport:
+      type: object
+      properties:
+        csp-report:
+          type: object
+          properties:
+            document-uri: { type: string }
+            violated-directive: { type: string }
+            effective-directive: { type: string }
+            blocked-uri: { type: string }
+            source-file: { type: string }
+            line-number: { type: integer }
+    ReportingApiReport:
+      type: object
+      properties:
+        type: { type: string }
+        url: { type: string }
+        body:
+          type: object
+          properties:
+            effectiveDirective: { type: string }
+            blockedURL: { type: string }
+            sourceFile: { type: string }
+            lineNumber: { type: integer }

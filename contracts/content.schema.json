@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pedroremigio.com.br/contracts/content.schema.json",
+  "title": "Conteúdo do perfil (src/content/profile.json)",
+  "description": "Contrato do conteúdo. O build e os testes recusam um profile.json fora dele.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "handle", "email", "phone", "site", "location", "cover", "github", "playlist", "stack", "projects", "social", "feed"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "minLength": 1 },
+    "handle": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "email": { "type": "string", "pattern": "^[^@\\s]+@[^@\\s]+\\.[a-z]{2,}$" },
+    "phone": { "type": "string", "pattern": "^\\+\\d{10,15}$" },
+    "site": { "$ref": "#/$defs/httpsUrl" },
+    "location": { "type": "string", "minLength": 1 },
+    "cover": { "type": "string" },
+    "github": {
+      "type": "object", "additionalProperties": false, "required": ["url", "label"],
+      "properties": { "url": { "$ref": "#/$defs/httpsUrl" }, "label": { "type": "string" } }
+    },
+    "playlist": {
+      "type": "object", "additionalProperties": false, "required": ["id", "url", "embedUrl"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9]+$" },
+        "url": { "$ref": "#/$defs/httpsUrl" },
+        "embedUrl": { "$ref": "#/$defs/httpsUrl" }
+      }
+    },
+    "stack": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "icons", "textKey", "titleKey", "tagsKey"],
+        "properties": {
+          "id": { "type": "string" },
+          "url": { "$ref": "#/$defs/httpsUrl" },
+          "host": { "type": "string" },
+          "onRequest": { "type": "boolean" },
+          "icons": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "$ref": "#/$defs/icon" } },
+          "textKey": { "type": "string" },
+          "titleKey": { "type": "string" },
+          "tagsKey": { "type": "string" },
+          "messageKey": { "type": "string" }
+        }
+      }
+    },
+    "social": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["icon", "title", "url"],
+        "properties": {
+          "icon": { "$ref": "#/$defs/icon" },
+          "title": { "type": "string" },
+          "subtitle": { "type": "string" },
+          "subtitleKey": { "type": "string" },
+          "url": { "$ref": "#/$defs/httpsUrl" }
+        }
+      }
+    },
+    "feed": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["kind", "tabs"],
+        "properties": {
+          "kind": { "enum": ["contact", "github", "project", "stack", "social", "playlist"] },
+          "project": { "type": "string" },
+          "tabs": { "type": "array", "minItems": 1, "items": { "enum": ["posts", "projects", "social", "playlist"] } },
+          "pinned": { "type": "boolean" },
+          "wideScreenHidden": { "type": "boolean" },
+          "keepAlive": { "type": "boolean" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "httpsUrl": { "type": "string", "pattern": "^https://[^\\s\"'<>]+$" },
+    "icon": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+  }
+}
