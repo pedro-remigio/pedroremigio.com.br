@@ -22,8 +22,8 @@ Os mesmos nomes valem na conversa, no código e nos testes.
 | **Post** | um bloco do feed (contato, GitHub, projeto, stack, redes, playlist) | `feed[]`, `post.kind` |
 | **Post fixado** | o post de contato, sempre o primeiro | `pinned: true` |
 | **Aba** | Posts, Projetos, Redes, Playlist; filtra o feed | `tab`, `post.tabs` |
-| **Projeto** | trabalho mostrado no feed; pode ser "sob pedido" | `projects[]`, `onRequest` |
-| **Sob pedido** | projeto sem demonstração pública; o link abre o WhatsApp com mensagem pronta | `messageKey` |
+| **Projeto** | trabalho mostrado no feed, com link para o site ou a demo | `projects[]` |
+| **Demo** | versão pública de um projeto, só com dados fictícios (ex.: credenciamento.pedroremigio.com.br) | `project.url` |
 | **Trilha sonora** | a playlist do Spotify tocada pelo botão de fone | `MusicSession` |
 | **Botão de fone** | botão do topo que toca e pausa a trilha | `#mus`, `Indicator` |
 | **Apresentação** | texto lido em voz alta: nome, cargo, bio, cidade, convite | `introductionText` |
