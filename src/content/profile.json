@@ -54,6 +54,19 @@
       "textKey": "pCred",
       "titleKey": "credT",
       "tagsKey": "credTags"
+    },
+    {
+      "id": "eventos",
+      "url": "https://eventos.pedroremigio.com.br/",
+      "host": "eventos.pedroremigio.com.br",
+      "icons": [
+        "calendar-days",
+        "ticket",
+        "credit-card"
+      ],
+      "textKey": "pEv",
+      "titleKey": "evT",
+      "tagsKey": "evTags"
     }
   ],
   "social": [
@@ -108,6 +121,14 @@
     {
       "kind": "project",
       "project": "credenciamento",
+      "tabs": [
+        "posts",
+        "projects"
+      ]
+    },
+    {
+      "kind": "project",
+      "project": "eventos",
       "tabs": [
         "posts",
         "projects"

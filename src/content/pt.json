@@ -73,5 +73,12 @@
     "Demo ao vivo",
     "Eventos",
     "Check-in"
+  ],
+  "pEv": "Site de eventos com inscrição, pagamento pelo Mercado Pago e certificado. Começou como projeto final da Oxetech e refiz do zero. Está no ar.",
+  "evT": "Remigio Eventos",
+  "evTags": [
+    "No ar",
+    "Eventos",
+    "Pagamentos"
   ]
 }

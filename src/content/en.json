@@ -73,5 +73,12 @@
     "Live demo",
     "Events",
     "Check-in"
+  ],
+  "pEv": "Events website with sign-up, Mercado Pago payments and certificates. It started as my Oxetech final project and I rebuilt it from scratch. It's live.",
+  "evT": "Remigio Eventos",
+  "evTags": [
+    "Live",
+    "Events",
+    "Payments"
   ]
 }

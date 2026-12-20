@@ -62,7 +62,7 @@ class SiteTest(unittest.TestCase):
         page.wait_for_timeout(500)
         self.assertEqual(page.problems, [])
         self.assertEqual(page.evaluate("window.__violations"), [])
-        self.assertEqual(page.locator(".post").count(), 7)
+        self.assertEqual(page.locator(".post").count(), 8)
 
     def test_language_switch_translates_and_is_remembered(self):
         page = self.open()
@@ -81,7 +81,7 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(page.evaluate("document.activeElement.id"), "tab-projects")
         self.assertEqual(page.locator("#feed").get_attribute("aria-labelledby"), "tab-projects")
         self.assertTrue(page.url.endswith("#projects"))
-        self.assertEqual(page.locator(".post:not([hidden])").count(), 3)
+        self.assertEqual(page.locator(".post:not([hidden])").count(), 4)
         page.keyboard.press("End")
         self.assertEqual(page.locator("#tab-playlist").get_attribute("tabindex"), "0")
 

@@ -57,3 +57,10 @@ test("credenciamento abre a demo ao vivo, não o WhatsApp", () => {
   assert.match(html, /href="https:\/\/credenciamento\.pedroremigio\.com\.br\/"/);
   assert.ok(!html.includes("wa.me"), "o card não deve mais abrir o WhatsApp");
 });
+
+test("Remigio Eventos abre o site de eventos no ar", () => {
+  const post = profile.feed.find(item => item.project === "eventos");
+  assert.ok(post, "falta o post do projeto eventos no feed");
+  const html = postInnerHtml({ post, profile, phone, dictionary });
+  assert.match(html, /href="https:\/\/eventos\.pedroremigio\.com\.br\/"/);
+});
